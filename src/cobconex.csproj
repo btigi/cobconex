@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PublishTrimmed>false</PublishTrimmed>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ii.AscendancyLib" Version="0.7.7-alpha.2" />
+  </ItemGroup>
+
+  <!-- Exclude the iiAscendancyLib source folder from compilation (kept for reference only) -->
+  <ItemGroup>
+    <Compile Remove="iiAscendancyLib\**\*" />
+    <None Remove="iiAscendancyLib\**\*" />
+    <Content Remove="iiAscendancyLib\**\*" />
+  </ItemGroup>
+
+</Project>
+
