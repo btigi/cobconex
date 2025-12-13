@@ -12,11 +12,27 @@ static class Program
         if (args.Length == 0)
         {
             MessageBox.Show(
-                "Usage: Drag and drop an COB file onto the application, or use from the context menu.\n\n" +
-                "Supported formats: .cob",
+                "Usage: Drag and drop a COB file onto the application, or use from the context menu.\n\n" +
+                "Supported formats: .cob\n\n" +
+                "Commands:\n" +
+                "  --register     Add 'Extract' to the context menu for .cob files\n" +
+                "  --unregister   Remove 'Extract' from the context menu",
                 "cobconex",
                 MessageBoxButton.OK,
                 MessageBoxImage.Information);
+            return;
+        }
+
+        // Handle registration commands
+        var command = args[0].ToLowerInvariant();
+        if (command == "--register")
+        {
+            ShellRegistration.Register();
+            return;
+        }
+        if (command == "--unregister")
+        {
+            ShellRegistration.Unregister();
             return;
         }
 
